@@ -1,16 +1,44 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+
 const pages = [
-  ['index.html', '静态导出测试首页', '这段首页正文在构建时写入 HTML'],
-  ['posts/static-test/index.html', '一篇用于验证的静态文章', '这篇测试文章的正文直接包含在独立的 HTML 文件中'],
+  {
+    path: "index.html",
+    title: "<title>〔站点名称占位〕 · 示例首页</title>",
+    markers: [
+      'class="hero__title"',
+      "Ex Libris",
+      "本页所有文字、文章与书架条目均为占位示例",
+      'data-hw-root="margin-wide"',
+      'data-hw-root="margin-strip"',
+      'data-hw-root="closing-note"',
+      "data-hw-stroke",
+      "A little ink. A little wonder.",
+    ],
+  },
+  {
+    path: "posts/static-test/index.html",
+    title: "<h1>一篇用于验证的静态文章</h1>",
+    markers: ["这篇测试文章的正文直接包含在独立的 HTML 文件中"],
+  },
 ];
-for (const [path, title, body] of pages) {
-  const html = await readFile(`dist/client/${path}`, 'utf8');
-  if (!html.includes(`<h1>${title}</h1>`) || !html.includes(body)) {
-    throw new Error(`Missing prerendered content in ${path}`);
+
+for (const page of pages) {
+  const html = await readFile(`dist/client/${page.path}`, "utf8");
+  const missing = [page.title, ...page.markers].filter((marker) => !html.includes(marker));
+  if (missing.length > 0) {
+    throw new Error(`Missing prerendered content in ${page.path}: ${missing.join(" | ")}`);
   }
 }
-await rm('dist/static', { recursive: true, force: true });
-await mkdir('dist/static', { recursive: true });
-await cp('dist/client', 'dist/static', { recursive: true });
-await writeFile('dist/static/.nojekyll', '');
-console.log('Verified complete page HTML. Deploy ONLY dist/static to GitHub Pages.');
+
+await rm("dist/static", { recursive: true, force: true });
+await mkdir("dist/static", { recursive: true });
+await cp("dist/client", "dist/static", { recursive: true });
+await writeFile("dist/static/.nojekyll", "");
+
+for (const license of ["licenses/EMS-Allure-Credits.txt", "licenses/EMS-Allure-OFL.txt"]) {
+  await access(`dist/static/${license}`);
+}
+
+console.log(
+  "Verified complete page HTML and font license files. Deploy ONLY dist/static to GitHub Pages.",
+);
