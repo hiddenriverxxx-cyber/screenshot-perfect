@@ -15,3 +15,15 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
+
+
+describe("Static GitHub Pages routing", () => {
+  it("matches the test article after the repository prefix is stripped", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() }, basepath: "/example-repo/", trailingSlash: "always" });
+    expect(router.matchRoutes("/posts/static-test/").at(-1)?.routeId).toBe("/posts/static-test");
+  });
+  it("keeps the repository prefix in generated article links", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() }, basepath: "/example-repo/", trailingSlash: "always" });
+    expect(router.buildLocation({ to: "/posts/static-test/" }).href).toBe("/example-repo/posts/static-test/");
+  });
+});

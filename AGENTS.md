@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Static personal website architecture
+- Use standard Vite and TanStack Start plugins, with no Lovable-exclusive build or runtime services, to keep the source independently buildable.
+- All content routes must prerender complete HTML; export only `dist/static` for hosting, never the build-time server bundle, because GitHub Pages serves files only.
+- Configure Vite and router base paths together using `SITE_BASE`; use router links for navigation so repository-subpath deployments remain valid.
+- No app-owned backend, database, authentication, server functions or API routes; build-time SSR is only a tool for generating static HTML.
