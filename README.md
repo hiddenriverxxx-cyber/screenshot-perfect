@@ -4,7 +4,7 @@
 
 ## 独立构建
 
-需要 Bun 和 Node.js，无需 Lovable 账号、密钥或运行中的网站服务器。
+需要 Bun 和 Node.js，无需账号、密钥或运行中的网站服务器。
 
 ```sh
 bun install
