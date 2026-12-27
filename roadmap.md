@@ -1,6 +1,5 @@
 # Current tasks
-- [x] Verify independent homepage and article HTML containing full body content.
-- [x] Verify root-path static hosting, direct article access, refresh and links.
-- [x] Verify GitHub Pages repository subpath hosting, styles and links.
-- [x] Document build commands and output; report evidence before any design work.
-- [ ] Personal homepage design waits for static-export confirmation; other pages wait for homepage approval.
+- [ ] Create only the warm old-book homepage, with original SVG bookplates and clearly labeled sample content.
+- [ ] Typeset EMS Allure as separate ordered strokes; implement reversible marginal writing, pen-up movement and bottom sentences with the requested GSAP plugins.
+- [ ] Check desktop, mobile, reduced motion, stroke choreography and static prerendered HTML.
+- [ ] Other pages and final personal content wait for homepage approval and the owner's details.

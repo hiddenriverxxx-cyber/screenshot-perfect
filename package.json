@@ -20,6 +20,9 @@
     "cross-spawn": "7.1.2"
   },
   "dependencies": {
+    "@fontsource/abril-fatface": "^6.0.0",
+    "@fontsource/eb-garamond": "^6.0.0",
+    "@fontsource/pt-sans": "^6.0.0",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
@@ -57,6 +60,7 @@
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.6.0",
+    "gsap": "^3.15.1",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
