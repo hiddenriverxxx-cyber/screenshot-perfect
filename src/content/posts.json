@@ -2,11 +2,11 @@
   "posts": [
     {
       "title": "Hello word",
-      "slug": "slow-reading",
+      "slug": "web en",
       "date": "2026-12-20",
       "body": [
         "这是我的第一篇posts，用来测试网站的显示",
-        "〔正文占位：可以继续添加段落，文章页会按现有正文样式依次排版。〕"
+        "段落2，使用网页Pages CMS实现。"
       ]
     },
     {
