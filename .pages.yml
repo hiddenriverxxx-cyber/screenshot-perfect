@@ -1,0 +1,15 @@
+content:
+  - name: posts
+    label: 文章
+    type: file
+    path: src/content/posts.json
+    fields:
+      - name: posts
+        label: 文章列表
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 标题, type: string }
+          - { name: slug, label: 网址（英文）, type: string }
+          - { name: date, label: 日期, type: date }
+          - { name: body, label: 段落, type: text, list: true }
