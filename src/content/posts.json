@@ -2,7 +2,7 @@
   "posts": [
     {
       "title": "Hello word",
-      "slug": "web en",
+      "slug": "web-en",
       "date": "2026-12-20",
       "body": [
         "这是我的第一篇posts，用来测试网站的显示",
