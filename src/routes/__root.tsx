@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
+  Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
@@ -9,9 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
-import { SiteLayout } from "@/components/site/SiteLayout";
-import { SITE_DESCRIPTION, SITE_NAME } from "@/content/site";
 import appCss from "../styles.css?url";
+
 
 function NotFoundComponent() {
   return (
@@ -38,6 +38,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -72,19 +73,20 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Defaults only: every content route sets its own head() with its own title and
-    // description. Never add og:image or twitter:image here: every page without its own
-    // would inherit the root's preview image.
+    // Replace these placeholders with the app's name and description when first building the app.
+    // Each content route, / included, must still set its own head(). Never add og:image or
+    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: SITE_NAME },
-      { name: "description", content: SITE_DESCRIPTION },
+      { title: "静态导出验证" },
+      { name: "description", content: "个人网站基础项目：验证完整静态页面和子路径部署。" },
 
-      { property: "og:title", content: SITE_NAME },
-      { property: "og:description", content: SITE_DESCRIPTION },
+      { property: "og:title", content: "静态导出验证" },
+      { property: "og:description", content: "个人网站基础项目：验证完整静态页面和子路径部署。" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+
     ],
     links: [
       {
@@ -119,8 +121,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Shared site frame (header, main column, footer); nested routes render in its <Outlet />. */}
-      <SiteLayout />
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <Outlet />
     </QueryClientProvider>
   );
 }

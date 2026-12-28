@@ -1,45 +1,25 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
-import { PostList } from "@/components/site/PostList";
-import { recentPosts } from "@/content/posts";
-import { SITE_DESCRIPTION, SITE_NAME } from "@/content/site";
+import { HomePage } from "@/components/home/HomePage";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: SITE_NAME },
-      { name: "description", content: SITE_DESCRIPTION },
-      { property: "og:title", content: SITE_NAME },
-      { property: "og:description", content: SITE_DESCRIPTION },
+      { title: "〔站点名称占位〕 · 示例首页" },
+      {
+        name: "description",
+        content:
+          "极简文字风格的私人阅读手帖首页示例：单栏排版、随滚动逐笔写出的页边手写，以及页底一支细线羽毛笔。全部文字与条目均为占位内容。",
+      },
+      { property: "og:title", content: "〔站点名称占位〕 · 示例首页" },
+      {
+        property: "og:description",
+        content:
+          "极简文字风格的私人阅读手帖首页示例：单栏排版、随滚动逐笔写出的页边手写，以及页底一支细线羽毛笔。",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
   component: HomePage,
 });
-
-function HomePage() {
-  const latest = recentPosts();
-
-  return (
-    <>
-      <section className="intro">
-        <h1 className="intro__lead">
-          〔这里是一句自我介绍占位：用两三行写下这个网站收藏什么、记录什么，以及你希望读者带走什么。正式文案待补充。〕
-        </h1>
-      </section>
-
-      <section className="section" aria-labelledby="recent-posts-title">
-        <header className="section__head">
-          <h2 className="section__title" id="recent-posts-title">
-            Recent Posts
-          </h2>
-          <Link className="text-link" to="/posts/">
-            全部文章 →
-          </Link>
-        </header>
-        <PostList posts={latest} />
-      </section>
-    </>
-  );
-}

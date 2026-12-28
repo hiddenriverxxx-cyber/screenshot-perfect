@@ -4,15 +4,12 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-import { posts } from "./src/content/posts";
-
 // GitHub project Pages: SITE_BASE=/repository-name/ bun run build:static
 const base = process.env["SITE_BASE"] ?? "/";
 if (!/^\/(?:[A-Za-z0-9_.-]+\/)*$/.test(base)) {
   throw new Error("SITE_BASE must be / or /repository-name/ (including trailing slash)");
 }
-// Every page is prerendered to complete static HTML: the fixed pages plus one page per post.
-const pages = ["/", "/about", "/posts", ...posts.map((post) => `/posts/${post.slug}`)];
+const pages = ["/", "/posts/static-test"];
 const MAX_PRERENDER_PAGES = 1000;
 if (pages.length > MAX_PRERENDER_PAGES) throw new Error("Static page limit exceeded");
 
