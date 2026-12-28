@@ -22,11 +22,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - uses: oven-sh/setup-bun@v2
       - run: bun install
+      - run: node scripts/fill-dates.mjs
       - run: bun run build:static
         env:
           SITE_BASE: /${{ github.event.repository.name }}/
