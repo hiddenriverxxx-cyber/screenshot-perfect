@@ -1,17 +1,30 @@
 import { describe, expect, it } from "vitest";
 
-import { CLOSING_NOTE, MARGIN_STRIP, MARGIN_WIDE } from "@/components/home/handwriting";
+import {
+  CLOSING_NOTE,
+  MARGIN_FOUR,
+  MARGIN_ONE,
+  MARGIN_THREE,
+  MARGIN_TWO,
+} from "@/components/home/handwriting";
+
+const MARGIN_NOTES = [MARGIN_ONE, MARGIN_TWO, MARGIN_THREE, MARGIN_FOUR];
+const ALL_SPECS = [...MARGIN_NOTES, CLOSING_NOTE];
 
 describe("EMS Allure handwriting typesetting", () => {
   it("keeps every glyph stroke as its own path in writing order", () => {
-    // write(7) + a little(10) + every day.(10) + three hand-drawn flourishes
-    expect(MARGIN_WIDE.strokes).toHaveLength(30);
-    // One-line phone strip: 27 glyph strokes, no flourishes.
-    expect(MARGIN_STRIP.strokes).toHaveLength(27);
+    // write(7) + a little(10) + every day.(10)
+    expect(MARGIN_ONE.strokes).toHaveLength(27);
+    // read it(8) + aloud.(7)
+    expect(MARGIN_TWO.strokes).toHaveLength(15);
+    // wait for(9) + a moment.(11)
+    expect(MARGIN_THREE.strokes).toHaveLength(20);
+    // one more(9) + line.(6)
+    expect(MARGIN_FOUR.strokes).toHaveLength(15);
     // A little ink.(18) + A little wonder.(19)
     expect(CLOSING_NOTE.strokes).toHaveLength(37);
 
-    for (const spec of [MARGIN_WIDE, MARGIN_STRIP, CLOSING_NOTE]) {
+    for (const spec of ALL_SPECS) {
       expect(spec.jumps).toHaveLength(spec.strokes.length - 1);
       for (const stroke of spec.strokes) {
         expect(stroke.d.startsWith("M ")).toBe(true);
@@ -32,15 +45,12 @@ describe("EMS Allure handwriting typesetting", () => {
   });
 
   it("orders strokes left to right and top to bottom within each line", () => {
-    const lineStarts = MARGIN_WIDE.strokes.slice(0, 27).map((stroke) => stroke.start[0]);
-    expect(lineStarts.length).toBe(27);
-
     // First stroke of "write" starts near the left edge of the note.
-    expect(MARGIN_WIDE.strokes[0]?.start[0]).toBeLessThan(80);
+    expect(MARGIN_ONE.strokes[0]?.start[0]).toBeLessThan(80);
     // Last glyph stroke of "every day." ends on the third line.
-    const lastGlyph = MARGIN_WIDE.strokes[26];
-    expect(lastGlyph?.start[1]).toBeGreaterThan(230);
-    expect(lastGlyph?.end[1]).toBeGreaterThan(230);
+    const lastGlyph = MARGIN_ONE.strokes[26];
+    expect(lastGlyph?.start[1]).toBeGreaterThan(200);
+    expect(lastGlyph?.end[1]).toBeGreaterThan(200);
 
     // Closing note: first sentence sits above the second.
     const inkPeriod = CLOSING_NOTE.strokes[17];
@@ -57,5 +67,8 @@ describe("EMS Allure handwriting typesetting", () => {
     expect(source).not.toContain("clipPath");
     expect(source).toContain("data-hw-stroke");
     expect(source).toContain("data-hw-hop");
+    // Margin notes are pure handwriting: the quill is opt-in.
+    expect(source).toContain("pen = true");
+    expect(source).toContain("{pen ?");
   });
 });

@@ -155,54 +155,66 @@ export function typesetHandwriting({
   return { id, viewBox, width, height, strokes, jumps };
 }
 
-/** Right-hand margin note — three lines for the desktop column. */
-export const MARGIN_WIDE = typesetHandwriting({
-  id: "margin-wide",
-  viewBox: "0 0 430 340",
-  width: 430,
-  height: 340,
+/**
+ * Handwritten margin notes. Each one is a short column of small, light-grey
+ * handwriting that sits beside (desktop) or under (mobile) its paragraph and
+ * is written out slowly as the reader scrolls past.
+ */
+export const MARGIN_ONE = typesetHandwriting({
+  id: "margin-one",
+  viewBox: "0 60 320 230",
+  width: 320,
+  height: 230,
   scale: 0.075,
   lines: [
-    { text: "write", x: 22, baseline: 150 },
-    { text: "a little", x: 46, baseline: 214 },
-    { text: "every day.", x: 18, baseline: 278 },
-  ],
-  flourishes: [
-    [
-      [18, 316],
-      [72, 322],
-      [140, 322],
-      [214, 316],
-      [268, 309],
-      [298, 302],
-    ],
-    [
-      [330, 284],
-      [330, 316],
-    ],
-    [
-      [317, 291],
-      [343, 309],
-    ],
+    { text: "write", x: 16, baseline: 118 },
+    { text: "a little", x: 40, baseline: 182 },
+    { text: "every day.", x: 12, baseline: 246 },
   ],
 });
 
-/** Compact single-line note that sticks under the header on phones. */
-export const MARGIN_STRIP = typesetHandwriting({
-  id: "margin-strip",
-  viewBox: "0 0 800 196",
-  width: 800,
-  height: 196,
+export const MARGIN_TWO = typesetHandwriting({
+  id: "margin-two",
+  viewBox: "0 44 230 154",
+  width: 230,
+  height: 154,
   scale: 0.075,
-  lines: [{ text: "write a little every day.", x: 24, baseline: 132 }],
+  lines: [
+    { text: "read it", x: 16, baseline: 112 },
+    { text: "aloud.", x: 34, baseline: 176 },
+  ],
 });
 
-/** The two sentences the quill writes by itself at the foot of the page. */
+export const MARGIN_THREE = typesetHandwriting({
+  id: "margin-three",
+  viewBox: "0 44 345 146",
+  width: 345,
+  height: 146,
+  scale: 0.075,
+  lines: [
+    { text: "wait for", x: 16, baseline: 112 },
+    { text: "a moment.", x: 28, baseline: 176 },
+  ],
+});
+
+export const MARGIN_FOUR = typesetHandwriting({
+  id: "margin-four",
+  viewBox: "0 62 290 128",
+  width: 290,
+  height: 128,
+  scale: 0.075,
+  lines: [
+    { text: "one more", x: 16, baseline: 112 },
+    { text: "line.", x: 34, baseline: 176 },
+  ],
+});
+
+/** The tiny note the thin-line quill writes at the very foot of the page. */
 export const CLOSING_NOTE = typesetHandwriting({
   id: "closing-note",
-  viewBox: "0 0 780 290",
+  viewBox: "0 0 780 252",
   width: 780,
-  height: 290,
+  height: 252,
   scale: 0.1,
   lines: [
     { text: "A little ink.", x: 30, baseline: 110 },
