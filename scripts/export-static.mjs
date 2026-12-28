@@ -51,7 +51,7 @@ const pages = [
       ...shared,
       "Recent Posts",
       ">全部文章 →</a>",
-      "〔这里是一句自我介绍占位：用两三行写下这个网站收藏什么、记录什么，以及你希望读者带走什么。正式文案待补充。〕",
+      "〔这里是一句自我介绍占位〕",
       ...postRows(recent),
       ...recent.map((post) => post.title),
       ...recent.map(
