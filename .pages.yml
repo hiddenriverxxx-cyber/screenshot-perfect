@@ -10,6 +10,7 @@ content:
         list: true
         fields:
           - { name: title, label: 标题, type: string }
+          - { name: subtitle, label: 副标题, type: string }
           - { name: slug, label: 网址（英文）, type: string }
-          - { name: date, label: 日期, type: date }
+          - { name: date, label: 日期（留空自动填）, type: date }
           - { name: body, label: 段落, type: text, list: true }
