@@ -8,11 +8,23 @@ const pages = [
       'class="hero__title"',
       "Ex Libris",
       "本页所有文字、文章与书架条目均为占位示例",
-      'data-hw-root="margin-wide"',
-      'data-hw-root="margin-strip"',
+      'data-hw-root="margin-one"',
+      'data-hw-root="margin-two"',
+      'data-hw-root="margin-three"',
+      'data-hw-root="margin-four"',
       'data-hw-root="closing-note"',
       "data-hw-stroke",
       "A little ink. A little wonder.",
+    ],
+    // The minimal restyle removed the old-book ornaments and boxed UI entirely.
+    absent: [
+      "bookplate-hero",
+      "ornament-row",
+      "writing-paper",
+      "note-card",
+      "shelf-card",
+      "dropcap",
+      "btn--primary",
     ],
   },
   {
@@ -27,6 +39,10 @@ for (const page of pages) {
   const missing = [page.title, ...page.markers].filter((marker) => !html.includes(marker));
   if (missing.length > 0) {
     throw new Error(`Missing prerendered content in ${page.path}: ${missing.join(" | ")}`);
+  }
+  const leftover = (page.absent ?? []).filter((marker) => html.includes(marker));
+  if (leftover.length > 0) {
+    throw new Error(`Removed UI still present in ${page.path}: ${leftover.join(" | ")}`);
   }
 }
 

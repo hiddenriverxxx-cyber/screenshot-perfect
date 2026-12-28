@@ -8,13 +8,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource/abril-fatface/400.css";
-@import "@fontsource/eb-garamond/400.css";
-@import "@fontsource/eb-garamond/500.css";
-@import "@fontsource/eb-garamond/600.css";
-@import "@fontsource/eb-garamond/400-italic.css";
-@import "@fontsource/pt-sans/400.css";
-@import "@fontsource/pt-sans/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -159,8 +152,8 @@
   }
 
   body {
-    background-color: oklch(0.936 0.035 84);
-    color: oklch(0.255 0.032 58);
+    background-color: #faf9f5;
+    color: #2b2a27;
   }
 }
 

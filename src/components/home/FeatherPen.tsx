@@ -1,100 +1,65 @@
 /**
- * Original feather quill artwork. The nib tip sits exactly at local (0, 0),
- * and the group is tilted around that point, so GSAP's MotionPathPlugin can
- * place the pen by setting x/y and the tip always touches the stroke.
+ * Tiny thin-line quill. The nib tip sits exactly at local (0, 0), and the group
+ * is tilted around that point, so GSAP's MotionPathPlugin can place the pen by
+ * setting x/y and the tip always touches the stroke. Every path is unfilled and
+ * drawn with a hairline `non-scaling-stroke`, so the quill stays delicate at any
+ * display size.
  */
 export function FeatherPen({ className }: { className?: string }) {
+  const line = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  const hairline = "non-scaling-stroke" as const;
+
   return (
     <g className={className ? `hw-pen ${className}` : "hw-pen"}>
-      <g transform="rotate(38)">
-        {/* soft shadow under the nib */}
-        <ellipse cx="3" cy="2" rx="10" ry="3.2" fill="var(--ink)" opacity="0.16" />
+      <g transform="rotate(38) scale(0.72)">
         {/* feather vane */}
         <path
-          d="M 1 -40 C -9 -48 -19 -62 -18 -80 C -17 -96 -8 -112 8 -130 C 17 -118 28 -108 31 -92 C 35 -76 28 -62 18 -53 C 11 -46 5 -41 1 -40 Z"
-          fill="var(--oxblood)"
-          stroke="var(--ink)"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
+          {...line}
+          vectorEffect={hairline}
+          strokeWidth="1.15"
+          d="M 2 -36 C -12 -48 -20 -66 -16 -86 C -12 -104 0 -120 14 -136 C 26 -122 36 -104 34 -84 C 32 -64 18 -46 2 -36 Z"
         />
-        {/* deeper fold on the lower vane */}
+        {/* shaft / rachis, from nib to feather tip */}
         <path
-          d="M 1 -42 C 8 -50 15 -60 20 -72 C 24 -82 24 -94 20 -106 C 26 -96 28 -82 25 -70 C 21 -58 13 -48 5 -42 Z"
-          fill="var(--oxblood-deep)"
-          opacity="0.55"
+          {...line}
+          vectorEffect={hairline}
+          strokeWidth="1.15"
+          d="M 0 -1 C 0 -34 2 -72 6 -104 C 8 -118 11 -128 14 -136"
         />
-        {/* barb lines */}
-        <g
-          fill="none"
-          stroke="var(--gold-soft)"
-          strokeWidth="1.05"
-          strokeLinecap="round"
-          opacity="0.72"
-        >
-          <path d="M 0 -55 C -5 -59 -10 -64 -14 -72" />
-          <path d="M 0 -67 C -6 -72 -11 -79 -15 -88" />
-          <path d="M 0 -79 C -5 -85 -9 -93 -11 -102" />
-          <path d="M 2 -50 C 9 -54 16 -60 22 -68" />
-          <path d="M 2 -61 C 12 -66 20 -74 26 -84" />
-          <path d="M 3 -73 C 14 -79 22 -88 28 -99" />
-          <path d="M 4 -87 C 12 -93 19 -102 23 -112" />
+        {/* barbs, left of the shaft */}
+        <g {...line} strokeWidth="0.8" opacity="0.75">
+          <path vectorEffect={hairline} d="M 1 -52 C -5 -56 -10 -62 -13 -70" />
+          <path vectorEffect={hairline} d="M 2 -66 C -4 -71 -9 -78 -12 -86" />
+          <path vectorEffect={hairline} d="M 3 -80 C -2 -86 -6 -93 -8 -101" />
+          <path vectorEffect={hairline} d="M 5 -95 C 1 -101 -2 -108 -2 -114" />
         </g>
-        {/* highlight along the left edge */}
-        <path
-          d="M -11 -72 C -11 -86 -5 -100 2 -112"
-          fill="none"
-          stroke="var(--paper-light)"
-          strokeWidth="1.3"
-          strokeLinecap="round"
-          opacity="0.32"
-        />
-        {/* shaft / rachis */}
-        <path
-          d="M 0 -30 C 0 -52 -1 -78 3 -100 C 5 -112 7 -122 8 -130"
-          fill="none"
-          stroke="var(--ink)"
-          strokeWidth="2.3"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 0 -32 C 0 -54 -1 -78 3 -100 C 5 -112 7 -122 8 -130"
-          fill="none"
-          stroke="var(--gold)"
-          strokeWidth="0.8"
-          strokeLinecap="round"
-          opacity="0.8"
-        />
+        {/* barbs, right of the shaft */}
+        <g {...line} strokeWidth="0.8" opacity="0.75">
+          <path vectorEffect={hairline} d="M 3 -48 C 9 -53 15 -59 20 -67" />
+          <path vectorEffect={hairline} d="M 4 -62 C 11 -68 18 -75 24 -84" />
+          <path vectorEffect={hairline} d="M 5 -77 C 12 -83 19 -91 24 -100" />
+          <path vectorEffect={hairline} d="M 7 -92 C 13 -98 18 -106 20 -113" />
+        </g>
         {/* ferrule */}
         <path
-          d="M -3.6 -25 L 3.6 -25 L 3 -35 L -3 -35 Z"
-          fill="var(--gold)"
-          stroke="var(--ink)"
-          strokeWidth="1.1"
-          strokeLinejoin="round"
+          {...line}
+          vectorEffect={hairline}
+          strokeWidth="1"
+          d="M -3.4 -27 L 3.4 -27 M -2.8 -31 L 2.8 -31"
         />
         {/* metal nib */}
         <path
-          d="M 0 0 C -3.2 -6 -4.4 -14 -2.4 -22 L 0 -27 L 2.4 -22 C 4.4 -14 3.2 -6 0 0 Z"
-          fill="var(--gold-soft)"
-          stroke="var(--ink)"
-          strokeWidth="1.25"
-          strokeLinejoin="round"
+          {...line}
+          vectorEffect={hairline}
+          strokeWidth="1.05"
+          d="M 0 0 C -2.6 -5 -3.6 -12 -2.2 -18 L 0 -23 L 2.2 -18 C 3.6 -12 2.6 -5 0 0 Z"
         />
-        <path
-          d="M 0 -2.5 L 0 -17.5"
-          fill="none"
-          stroke="var(--ink)"
-          strokeWidth="0.85"
-          strokeLinecap="round"
-        />
-        <circle cx="0" cy="-17.6" r="1.25" fill="var(--ink)" />
-        <path
-          d="M -1.6 -10 L -1.2 -20"
-          fill="none"
-          stroke="var(--paper-light)"
-          strokeWidth="0.7"
-          opacity="0.65"
-        />
+        <path {...line} vectorEffect={hairline} strokeWidth="0.8" d="M 0 -2.2 L 0 -14" />
       </g>
     </g>
   );

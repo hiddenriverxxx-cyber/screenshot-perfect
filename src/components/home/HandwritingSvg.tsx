@@ -3,8 +3,10 @@ import { FeatherPen } from "./FeatherPen";
 
 type Props = {
   spec: HwSpec;
-  variant: "wide" | "strip" | "closing";
+  variant: "note" | "closing";
   label: string;
+  /** Margin notes are pure handwriting; only the foot-of-page note carries the quill. */
+  pen?: boolean;
 };
 
 /**
@@ -12,7 +14,7 @@ type Props = {
  * Without JavaScript every stroke is visible; GSAP takes over on the client
  * and draws each stroke in order with DrawSVGPlugin + MotionPathPlugin.
  */
-export function HandwritingSvg({ spec, variant, label }: Props) {
+export function HandwritingSvg({ spec, variant, label, pen = true }: Props) {
   const first = spec.strokes[0]?.start ?? ([0, 0] as [number, number]);
 
   return (
@@ -50,14 +52,16 @@ export function HandwritingSvg({ spec, variant, label }: Props) {
           />
         ))}
       </g>
-      <g
-        className="hw-pen-pos"
-        data-hw-pen
-        transform={`translate(${first[0]} ${first[1]})`}
-        aria-hidden="true"
-      >
-        <FeatherPen />
-      </g>
+      {pen ? (
+        <g
+          className="hw-pen-pos"
+          data-hw-pen
+          transform={`translate(${first[0]} ${first[1]})`}
+          aria-hidden="true"
+        >
+          <FeatherPen />
+        </g>
+      ) : null}
     </svg>
   );
 }
