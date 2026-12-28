@@ -3,11 +3,21 @@ import postsData from "./posts.json";
 export type Post = {
   slug: string;
   title: string;
+  /** Optional line shown under the title. */
+  subtitle?: string;
   /** ISO date, YYYY-MM-DD. Used for sorting and for the <time> element. */
   date: string;
   /** One string per paragraph, rendered in order inside the article. */
   body: string[];
 };
+
+/** Reading time in minutes: ~400 Chinese/Japanese chars or ~200 words per minute. */
+export function readingMinutes(body: readonly string[]): number {
+  const text = body.join(" ");
+  const cjk = text.match(/[\u3040-\u30ff\u3400-\u9fff]/g)?.length ?? 0;
+  const words = text.match(/[A-Za-z0-9]+/g)?.length ?? 0;
+  return Math.max(1, Math.ceil(cjk / 400 + words / 200));
+}
 
 /** How many posts the homepage "Recent Posts" block shows. */
 export const RECENT_POSTS_LIMIT = 5;

@@ -1,6 +1,6 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
-import { getPostBySlug } from "@/content/posts";
+import { getPostBySlug, readingMinutes } from "@/content/posts";
 import { SITE_NAME } from "@/content/site";
 
 export const Route = createFileRoute("/posts/$slug")({
@@ -32,8 +32,10 @@ function PostPage() {
     <article className="post-article">
       <header className="page-head">
         <h1 className="page-title">{post.title}</h1>
+        {post.subtitle ? <p className="post-article__subtitle">{post.subtitle}</p> : null}
         <p className="post-article__meta">
           <time dateTime={post.date}>{post.date}</time>
+          <span> · 阅读约 {readingMinutes(post.body)} 分钟</span>
         </p>
       </header>
 
