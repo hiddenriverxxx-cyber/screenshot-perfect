@@ -1,15 +1,6 @@
 {
   "posts": [
     {
-      "title": "Hello word",
-      "slug": "web-en",
-      "date": "2026-12-20",
-      "body": [
-        "这是我的第一篇posts，用来测试网站的显示",
-        "段落2，使用网页Pages CMS实现。"
-      ]
-    },
-    {
       "title": "〔文章标题占位：我的案头与几件旧物〕",
       "slug": "desk-and-old-things",
       "date": "2026-12-12",
@@ -34,6 +25,16 @@
       "body": [
         "这篇测试文章的正文直接包含在独立的 HTML 文件中。",
         "即使关闭 JavaScript，直接访问文章地址或刷新页面，正文和返回首页链接仍可使用。"
+      ]
+    },
+    {
+      "title": "Hello word",
+      "subtitle": "我的第一篇posts",
+      "slug": "web-en",
+      "date": "2026-11-15",
+      "body": [
+        "段落1。这篇测试文章的正文直接包含在独立的 HTML 文件中。",
+        "段落2。即使关闭 JavaScript，直接访问文章地址或刷新页面，正文和返回首页链接仍可使用。"
       ]
     }
   ]
