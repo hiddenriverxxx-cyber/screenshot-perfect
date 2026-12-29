@@ -1,7 +1,7 @@
 {
   "posts": [
     {
-      "title": "Hello world",
+      "title": "Hello word",
       "subtitle": "我的第一篇posts",
       "slug": "web-en",
       "date": "2026-11-15",
@@ -13,11 +13,8 @@
     {
       "title": "测试：screenshot-perfect",
       "subtitle": "静态网站说明",
-      "tags": [
-        "JavaScript "
-      ],
       "slug": "readme-test",
-      "date": "2026-12-29",
+      "date": "2026-11-20",
       "body": [
         "## 简介",
         "这是一个静态个人网站，页面在发布时提前生成，没有数据库，也没有后端服务。",
@@ -28,10 +25,31 @@
         "```\nbun install\nbun run dev\n```",
         "## 目录结构",
         "```\nsrc/content    文章和站点信息\nsrc/routes     各个页面\nsrc/components 共用组件和样式\nscripts        发布时用的脚本\n```",
-        "## Test English ",
-        "Three passions, simple but overwhelmingly strong, have governed my life: the longing for love, the search for \nknowledge, and unbearable pity for the suffering of mankind.",
-        "These passions, like great winds, have blown me hither and thither, in a wayward course, over a great ocean of anguish, reaching to the very verge of despair.",
-        "https://www.humanities.mcmaster.ca/~bertrand/misc.html"
+        "## 发布流程",
+        "在后台保存文章后，会生成一次提交。GitHub Actions 接着安装依赖、补全日期、生成页面并发布。出现绿勾表示成功；出现红叉时，线上仍保留上一个版本，打开日志查看第一条报错即可。"
+      ]
+    },
+    {
+      "title": "你好2027",
+      "subtitle": "简单回顾2026，和明年的目标",
+      "tags": [
+        "生活"
+      ],
+      "date": "2026-12-29",
+      "body": [
+        "## 2026",
+        "快速变化、密度很大的一年。我学到了很多东西，也发生了很多我不曾想到的体验。最重要的是我发现了这世界其实是要比我想象的更广阔和精彩的。因为我接触到了不一样的人和事。也更清楚了我到底喜欢什么，想要去哪。",
+        "## 春天",
+        "- 我开始学习Python和了解计算机科学的一些知识，写了一些让我很有成就感的小脚本\n- 进入备考，每天抱着iPad在文章里梦游。最后成绩我基本满意。\n- 和朋友去钓鱼。我们发现了一个非常棒的公园。\n- 在国内高中的同窗来了日本，我带他们熟悉日本。现在就有人住在在我家旁边。\n- 开始写日记，一直持续到了现在\n",
+        "## 夏天",
+        "- 去爬了富士山。并不是一次愉快的体验，因为太冷了\n- 一周去3～4次游泳馆。第一次去喝了很多水，但第二次就学会了游泳\n- 听了300小时迪伦，现在我闭着眼都能默出他的歌词\n- 吃了很多好吃的\n",
+        "## 秋天",
+        "- 因为健康的饮食，我居然瘦了20斤\n- 去了长野县，看到了今年最美的晚霞和小动物。还有星星\n- 学习了JavaScript的基础知识\n- 尝试做了点小生意但是失败。我还会回来的\n- 继续吃了很多好吃的和咖啡\n- 买了个小口琴，C调10孔布鲁斯。没事就拿出来吹一吹",
+        "## 圣诞节",
+        "- 有人送了我一个手帕😎超喜欢",
+        "我还做了很多很多有意思的事情，但我不确定可以在这里分享多少。\n我是个很喜欢计划的人，但貌似90%的计划都会失败。\n",
+        "对于2027，我希望我能够进入大学学习经营学。其他的计划：",
+        "- 拥有更多的早晨时光\n- 精进自己的专业\n- 学习英语和数学\n- 吃更多的好吃的\n- 搬家"
       ]
     }
   ]
