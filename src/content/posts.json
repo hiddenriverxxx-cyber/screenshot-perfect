@@ -1,7 +1,7 @@
 {
   "posts": [
     {
-      "title": "Hello word",
+      "title": "Hello world",
       "subtitle": "我的第一篇posts",
       "tags": [
         "JavaScript "
@@ -28,7 +28,7 @@
         "```\nbun install\nbun run dev\n```",
         "## 目录结构",
         "```\nsrc/content    文章和站点信息\nsrc/routes     各个页面\nsrc/components 共用组件和样式\nscripts        发布时用的脚本\n```",
-        "##Test English ",
+        "## Test English ",
         "Three passions, simple but overwhelmingly strong, have governed my life: the longing for love, the search for \nknowledge, and unbearable pity for the suffering of mankind.",
         "These passions, like great winds, have blown me hither and thither, in a wayward course, over a great ocean of anguish, reaching to the very verge of despair.",
         "https://www.humanities.mcmaster.ca/~bertrand/misc.html"
