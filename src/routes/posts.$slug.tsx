@@ -63,7 +63,7 @@ function PostNav({ slug }: { slug: string }) {
 
   return (
     <nav style={{ marginTop: 48 }}>
-      <hr style={{ width: 120, margin: "0 auto 28px", border: 0, borderTop: "1px solid var(--muted)" }} />
+      <hr style={{ width: 60%, margin: "0 auto 28px", border: 0, borderTop: "1px solid var(--muted)" }} />
       <div style={{ display: "flex", justifyContent: "space-between", gap: 24 }}>
         <div>
           {older ? (
