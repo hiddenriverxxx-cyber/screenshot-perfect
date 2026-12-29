@@ -28,6 +28,9 @@ const BLOCK_CSS = `
 .post-article .page-title, .post-article .prose h2 { font-family: "LXGW WenKai", "Kaiti SC", KaiTi, serif; font-weight: 700; letter-spacing: 0.02em; }
 .post-article .page-title { font-size: 2.1rem; line-height: 1.45; }
 .post-article .prose h2 { font-size: 1.4rem; }
+.prose ul { margin: 0 0 1.7em; padding-left: 1.3em; list-style: disc; }
+.prose pre { margin: 0 0 1.7em; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); font-size: 0.85rem; line-height: 1.7; }
+`;
 
 /** One body entry: "## " heading, "- " list, ``` code block, otherwise a paragraph. */
 function Block({ text }: { text: string }) {
