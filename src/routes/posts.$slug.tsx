@@ -66,6 +66,15 @@ function PostPage() {
           <time dateTime={post.date}>{post.date}</time>
           <span> · 阅读约 {readingMinutes(post.body)} 分钟</span>
         </p>
+        {post.tags?.length ? (
+          <p className="post-article__tags">
+            {post.tags.map((tag) => (
+              <span key={tag} className="post-tag">
+                {tag}
+              </span>
+            ))}
+          </p>
+        ) : null}
       </header>
 
       <div className="prose">

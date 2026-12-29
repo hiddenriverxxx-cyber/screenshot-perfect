@@ -5,6 +5,8 @@ export type Post = {
   title: string;
   /** Optional line shown under the title. */
   subtitle?: string;
+  /** Optional labels such as "life" or "ai". */
+  tags?: string[];
   /** ISO date, YYYY-MM-DD. Used for sorting and for the <time> element. */
   date: string;
   /** One string per paragraph, rendered in order inside the article. */
