@@ -23,6 +23,35 @@ export const Route = createFileRoute("/posts/$slug")({
   component: PostPage,
 });
 
+const BLOCK_CSS = `
+.prose h2 { font-size: 1.2rem; font-weight: 500; margin: 2.2em 0 0.8em; }
+.prose ul { margin: 0 0 1.7em; padding-left: 1.3em; list-style: disc; }
+.prose pre { margin: 0 0 1.7em; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); font-size: 0.85rem; line-height: 1.7; }
+`;
+
+/** One body entry: "## " heading, "- " list, ``` code block, otherwise a paragraph. */
+function Block({ text }: { text: string }) {
+  const value = text.replace(/\r/g, "").trim();
+  if (value.startsWith("## ")) return <h2>{value.slice(3)}</h2>;
+  if (value.startsWith("```")) {
+    return (
+      <pre>
+        <code>{value.replace(/^```.*\n?/, "").replace(/\n?```$/, "")}</code>
+      </pre>
+    );
+  }
+  if (value.startsWith("- ")) {
+    return (
+      <ul>
+        {value.split("\n").map((line, i) => (
+          <li key={i}>{line.replace(/^- /, "")}</li>
+        ))}
+      </ul>
+    );
+  }
+  return <p>{text}</p>;
+}
+
 function PostPage() {
   const { slug } = Route.useParams();
   const post = getPostBySlug(slug);
@@ -40,8 +69,9 @@ function PostPage() {
       </header>
 
       <div className="prose">
-        {post.body.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
+        <style>{BLOCK_CSS}</style>
+        {post.body.map((block, index) => (
+          <Block key={index} text={block} />
         ))}
       </div>
 
