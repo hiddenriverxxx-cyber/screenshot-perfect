@@ -31,7 +31,8 @@
         "## 发布流程",
         "在后台保存文章后，会生成一次提交。GitHub Actions 接着安装依赖、补全日期、生成页面并发布。出现绿勾表示成功；出现红叉时，线上仍保留上一个版本，打开日志查看第一条报错即可。",
         "## Text English",
-        "Three passions, simple but overwhelmingly strong, have governed my life: the longing for love, the search for knowledge, and unbearable pity for the suffering of mankind. These passions, like great winds, have blown me hither and thither, in a wayward course, over a deep ocean of anguish, reaching to the very verge of despair."
+        "Three passions, simple but overwhelmingly strong, have governed my life: the longing for love, the search for knowledge, and unbearable pity for the suffering of mankind. These passions, like great winds, have blown me hither and thither, in a wayward course, over a deep ocean of anguish, reaching to the very verge of despair.",
+        "https://www.humanities.mcmaster.ca/~bertrand/misc.html"
       ]
     },
     {
