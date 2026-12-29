@@ -1,6 +1,6 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
-import { getPostBySlug, readingMinutes } from "@/content/posts";
+import { getPostBySlug, posts, readingMinutes } from "@/content/posts";
 import { SITE_NAME } from "@/content/site";
 
 export const Route = createFileRoute("/posts/$slug")({
@@ -55,6 +55,35 @@ function Block({ text }: { text: string }) {
   return <p>{text}</p>;
 }
 
+/** Short divider plus links to the older and newer post. */
+function PostNav({ slug }: { slug: string }) {
+  const index = posts.findIndex((item) => item.slug === slug);
+  const older = posts[index + 1];
+  const newer = index > 0 ? posts[index - 1] : undefined;
+
+  return (
+    <nav style={{ marginTop: 48 }}>
+      <hr style={{ width: 120, margin: "0 auto 28px", border: 0, borderTop: "1px solid var(--muted)" }} />
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 24 }}>
+        <div>
+          {older ? (
+            <Link className="text-link" to="/posts/$slug/" params={{ slug: older.slug }}>
+              ← 上一篇：{older.title}
+            </Link>
+          ) : null}
+        </div>
+        <div style={{ textAlign: "right" }}>
+          {newer ? (
+            <Link className="text-link" to="/posts/$slug/" params={{ slug: newer.slug }}>
+              下一篇：{newer.title} →
+            </Link>
+          ) : null}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
 function PostPage() {
   const { slug } = Route.useParams();
   const post = getPostBySlug(slug);
@@ -85,7 +114,7 @@ function PostPage() {
           <Block key={index} text={block} />
         ))}
       </div>
-
+      <PostNav slug={post.slug} />
       <p className="post-article__back">
         <Link className="text-link" to="/">
           ← 返回首页
