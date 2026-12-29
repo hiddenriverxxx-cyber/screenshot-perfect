@@ -3,9 +3,6 @@
     {
       "title": "Hello world",
       "subtitle": "我的第一篇posts",
-      "tags": [
-        "JavaScript "
-      ],
       "slug": "web-en",
       "date": "2026-11-15",
       "body": [
@@ -16,6 +13,9 @@
     {
       "title": "测试：screenshot-perfect",
       "subtitle": "静态网站说明",
+      "tags": [
+        "JavaScript "
+      ],
       "slug": "readme-test",
       "date": "2026-12-29",
       "body": [
