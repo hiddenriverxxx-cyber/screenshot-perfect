@@ -24,12 +24,10 @@ export const Route = createFileRoute("/posts/$slug")({
 });
 
 const BLOCK_CSS = `
-@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css");
-.post-article .page-title, .post-article .prose h2 { font-family: "LXGW WenKai", "Kaiti SC", KaiTi, serif; font-weight: 700; letter-spacing: 0.02em; }
-.post-article .page-title { font-size: 2.5rem; line-height: 1.45; }
-.post-article .prose h2 { font-size: 1.4rem; }
+.post-article .page-title { font-size: 2.4rem; line-height: 1.35; }
+.post-article .prose h2 { margin: 2em 0 0.8em; font-size: 1.4rem; font-weight: 600; line-height: 1.5; }
 .prose ul { margin: 0 0 1.7em; padding-left: 1.3em; list-style: disc; }
-.prose pre { margin: 0 0 1.7em; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); font-size: 0.85rem; line-height: 1.7; }
+.prose pre { margin: 0 0 1.7em; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); font-size: 0.85rem; line-height: 1.7; }
 `;
 
 /** One body entry: "## " heading, "- " list, ``` code block, otherwise a paragraph. */

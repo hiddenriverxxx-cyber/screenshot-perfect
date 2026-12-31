@@ -1,5 +1,10 @@
 import { Link, Outlet } from "@tanstack/react-router";
 
+import "@fontsource/source-serif-4/400.css";
+import "@fontsource/source-serif-4/600.css";
+import "@fontsource/noto-serif-sc/400.css";
+import "@fontsource/noto-serif-sc/600.css";
+
 import { SITE_NAME } from "@/content/site";
 import "./site.css";
 
