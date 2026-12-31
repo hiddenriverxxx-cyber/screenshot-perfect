@@ -60,6 +60,7 @@ export function Comments({ slug }: { slug: string }) {
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
       setStatus("sent");
+      await load();
     } catch {
       setStatus("failed");
     }
@@ -120,7 +121,7 @@ export function Comments({ slug }: { slug: string }) {
           {status === "sending" ? "提交中……" : "提交评论"}
         </button>
         <p className="comments__note" role="status">
-          {status === "sent" ? "已收到，审核通过后显示。" : null}
+          {status === "sent" ? "评论已发布。" : null}
           {status === "failed" ? "提交失败，请稍后再试。" : null}
         </p>
       </form>
