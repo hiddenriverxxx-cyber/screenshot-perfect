@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
+import { Comments } from "@/components/site/Comments";
 import { getPostBySlug, posts, readingMinutes } from "@/content/posts";
 import { SITE_NAME } from "@/content/site";
 
@@ -112,6 +113,7 @@ function PostPage() {
           <Block key={index} text={block} />
         ))}
       </div>
+      <Comments key={post.slug} slug={post.slug} />
       <PostNav slug={post.slug} />
       <p className="post-article__back">
         <Link className="text-link" to="/">

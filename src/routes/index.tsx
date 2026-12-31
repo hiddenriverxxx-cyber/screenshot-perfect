@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PostList } from "@/components/site/PostList";
 import { recentPosts } from "@/content/posts";
-import { SITE_DESCRIPTION, SITE_NAME } from "@/content/site";
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME } from "@/content/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,6 +39,18 @@ function HomePage() {
           </Link>
         </header>
         <PostList posts={latest} />
+      </section>
+
+      <section className="section contact" aria-labelledby="contact-title">
+        <header className="section__head">
+          <h2 className="section__title" id="contact-title">
+            Contact
+          </h2>
+        </header>
+        <p className="contact__text">想聊聊，或者有合作的想法，欢迎给我写邮件。</p>
+        <a className="text-link contact__mail" href={`mailto:${CONTACT_EMAIL}`}>
+          {CONTACT_EMAIL}
+        </a>
       </section>
     </>
   );

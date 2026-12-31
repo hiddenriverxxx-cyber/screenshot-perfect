@@ -474,3 +474,47 @@
     font-size: 1.4rem;
   }
 }
+
+/* Contact block on the homepage */
+.contact { margin-top: 56px; }
+.contact__text { margin: 0 0 12px; }
+.site .contact__mail { font-size: 1rem; overflow-wrap: anywhere; }
+
+/* Comments under each article */
+.comments { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); }
+.comments__title { margin: 0 0 16px; font-size: 1.4rem; font-weight: 600; }
+.comments__note { margin: 0; color: var(--muted); font-family: var(--sans); font-size: 0.8rem; }
+.comments__list { margin: 0; padding: 0; list-style: none; }
+.comments__list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.comments__meta { display: flex; gap: 12px; align-items: baseline; margin: 0; font-size: 0.95rem; }
+.comments__meta time { color: var(--muted); font-family: var(--sans); font-size: 0.75rem; }
+.comments__body { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; }
+.comments__form { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.site .comments__form input,
+.site .comments__form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.site .comments__form textarea { resize: vertical; }
+.site .comments__form input:focus-visible,
+.site .comments__form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.site .comments__form .comments__trap { position: absolute; left: -9999px; width: 1px; }
+.comments__form button {
+  align-self: flex-start;
+  padding: 8px 20px;
+  color: var(--bg);
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.comments__form button:disabled { opacity: 0.6; cursor: default; }
