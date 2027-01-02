@@ -35,7 +35,7 @@ function AboutPage() {
         记录学习，还有一些小想法
         </p>
         <p>
-        欢迎路过，可以通过一下方式联系我
+        欢迎路过，可以通过以下方式联系我
         hidden.river.xxx@gmail.com
         </p>
       </div>
