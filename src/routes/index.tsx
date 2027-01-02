@@ -25,7 +25,12 @@ function HomePage() {
     <>
       <section className="intro">
         <h1 className="intro__lead">
-          〔站位文字，你可以在这里写任何东西哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦〕
+          〔没想好要写啥，先放几个链接占位置。为了好看
+          
+          https://www.stanford.edu
+          https://zh.z-library.sk
+          
+          〕
         </h1>
       </section>
 
