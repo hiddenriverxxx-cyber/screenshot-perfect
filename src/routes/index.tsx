@@ -25,12 +25,10 @@ function HomePage() {
     <>
       <section className="intro">
         <h1 className="intro__lead">
-          〔没想好要写啥，先放几个链接占位置。为了好看
-          
-          https://www.stanford.edu
+          没想好要写啥，先放几个链接占位置。为了好看
+        </h1>
+        <h1>https://www.stanford.edu
           https://zh.z-library.sk
-          
-          〕
         </h1>
       </section>
 
